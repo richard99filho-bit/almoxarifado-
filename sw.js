@@ -1,4 +1,4 @@
-const CACHE='almox-rl-v5';
+const CACHE='almox-rl-v6';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./app.js','./config.js','./qrcode.min.js','./html5-qrcode.min.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
